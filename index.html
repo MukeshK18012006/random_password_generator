@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:#ffffff;
+    border-radius:18px;
+    padding:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#0f172a;
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.header p{
+    color:#64748b;
+    font-size:14px;
+}
+
+.section{
+    margin-bottom:25px;
+}
+
+.section-title{
+    font-size:18px;
+    color:#1e293b;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:12px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    font-size:15px;
+    transition:0.3s;
+}
+
+input:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.15);
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.divider{
+    height:1px;
+    background:#e2e8f0;
+    margin:25px 0;
+}
+
+.output{
+    margin-top:25px;
+}
+
+.output label{
+    display:block;
+    margin-bottom:8px;
+    color:#334155;
+    font-weight:600;
+}
+
+.result-box{
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-radius:10px;
+    padding:15px;
+    min-height:55px;
+    display:flex;
+    align-items:center;
+    word-break:break-all;
+    color:#0f172a;
+    font-weight:600;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#94a3b8;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Password Generator</h1>
+        <p>Generate secure passwords instantly</p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Random Password</div>
+        <button onclick="generateRandomPassword()">
+            Generate Random Password
+        </button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+        <div class="section-title">Password From Personal Details</div>
+
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <input type="text" id="dob" placeholder="Date of Birth (DDMMYYYY)">
+
+        <input type="number" id="favNumber" placeholder="Favorite Number">
+
+        <button onclick="generateCustomPassword()">
+            Generate Custom Password
+        </button>
+    </div>
+
+    <div class="output">
+        <label>Generated Password</label>
+        <div class="result-box" id="result">
+            Your password will appear here
+        </div>
+    </div>
+
+    <div class="footer">
+        Secure Password Generator
+    </div>
+
+</div>
+
+<script>
+
+function generateRandomPassword() {
+
+    const characters =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+
+    let password = "";
+
+    for(let i = 0; i < 12; i++){
+        password += characters.charAt(
+            Math.floor(Math.random() * characters.length)
+        );
+    }
+
+    document.getElementById("result").innerText = password;
+}
+
+function generateCustomPassword() {
+
+    const name =
+    document.getElementById("name").value.trim();
+
+    const dob =
+    document.getElementById("dob").value.trim();
+
+    const favNumber =
+    document.getElementById("favNumber").value.trim();
+
+    if(name === "" || dob === "" || favNumber === ""){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    const password =
+    name.substring(0,3).toUpperCase() +
+    dob.substring(0,4) +
+    "@" +
+    favNumber;
+
+    document.getElementById("result").innerText = password;
+}
+
+</script>
+
+</body>
+</html>
